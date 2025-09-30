@@ -35,6 +35,8 @@ selectedMonth: string = '';
   constructor(private rcaService: RcaService, private dialog: MatDialog) {}
 
   ngOnInit(): void {
+    this.selectedType = (new Date().getMonth() + 1).toString().padStart(2, '0');
+
     this.loadDocumentTypes();
     this.loadDocuments();
     this.loadMonths();
@@ -58,6 +60,7 @@ selectedMonth: string = '';
         this.originalDocuments = [...data];
         this.extractUniqueTypes();
         this.applyPagination();
+        this.filterByType(); 
       },
       error: err => console.error('Error fetching documents:', err)
     });
@@ -66,8 +69,22 @@ selectedMonth: string = '';
 loadMonths(): void {
   this.rcaService.getMonths().subscribe({
     next: (months) => {
-      this.allMonth = months;
-      console.log('Months loaded:', this.allMonth); // ✅ Debug here
+    const month = [
+      { value: '01', label: 'January' },
+      { value: '02', label: 'February' },
+      { value: '03', label: 'March' },
+      { value: '04', label: 'April' },
+      { value: '05', label: 'May' },
+      { value: '06', label: 'June' },
+      { value: '07', label: 'July' },
+      { value: '08', label: 'August' },
+      { value: '09', label: 'September' },
+      { value: '10', label: 'October' },
+      { value: '11', label: 'November' },
+      { value: '12', label: 'December' }
+    ];
+      this.allMonth = month;
+      //console.log('Months loaded:', this.allMonth); 
     },
     error: (err) => console.error('Failed to load months:', err)
   });
@@ -102,21 +119,6 @@ getDownloadUrl(filePath: string): string {
 }
 
 
-
-//   getDownloadUrl(filePath: string): string {
-//    if (!filePath) return ''; 
-//   return `http://localhost:4000/uploads/rca/${filePath}`;
-// }
-
-// viewFile(filePath: string): void {
-//   const url = this.getDownloadUrl(filePath);
-//   if (url) {
-//     window.open(url, '_blank');
-//   } else {
-//     console.warn('Invalid or missing file path');
-//   }
-// }
-
   extractUniqueTypes(): void {
     const typesSet = new Set<string>();
     this.allDocuments.forEach(doc => {
@@ -143,31 +145,19 @@ getDownloadUrl(filePath: string): string {
   }
 
   filterByType(): void {
-    this.currentPage = 1;
+  this.currentPage = 1;
 
-    if (!this.selectedType) {
-      this.allDocuments = this.originalDocuments.filter(
-        doc => doc.type?.toLowerCase() === this.selectedType.toLowerCase()
-      );
-    } else {
-      this.allDocuments = [...this.originalDocuments];
-    }
-
-    this.applyPagination();
+  if (!this.selectedType) {
+    this.allDocuments = [...this.originalDocuments];
+  } else {
+    this.allDocuments = this.originalDocuments.filter(doc => {
+      const month = doc.created_at?.substring(5, 7); // Extract MM from 'YYYY-MM-DD HH:mm:ss'
+      return month === this.selectedType;
+    });
   }
 
-//     filterByType(): void {
-//   if (!this.selectedType) {
-//       this.filteredTestimonials = [...this.allDocuments];
-//     } else {
-//       this.filteredTestimonials = this.allDocuments.filter(t =>
-//         t.created_at?.startsWith(this.selectedType) // type = "2024-07"
-//       );
-//     }
-//     this.currentPage = 1;
-//     this.applyPagination();
-// }
-
+  this.applyPagination();
+}
 
 
   opendocDeleteDialog(doc: any): void {

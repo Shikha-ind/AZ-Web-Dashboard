@@ -42,6 +42,7 @@ constructor(
 ) {}
 
 ngOnInit(): void {
+   this.selectedType = (new Date().getMonth() + 1).toString().padStart(2, '0');
    this.aspireService.getAspireEntries().subscribe(data => {
     this.aspires = data;
 
@@ -77,10 +78,25 @@ loadRegions(): void {
 /** Load available months for filtering */
 loadMonths(): void {
   this.aspireService.getMonths().subscribe({
-    next: (months: { value: string; label: string }[]) => {
-      this.allMonth = months;
+     next: (months) => {
+    const month = [
+      { value: '01', label: 'January' },
+      { value: '02', label: 'February' },
+      { value: '03', label: 'March' },
+      { value: '04', label: 'April' },
+      { value: '05', label: 'May' },
+      { value: '06', label: 'June' },
+      { value: '07', label: 'July' },
+      { value: '08', label: 'August' },
+      { value: '09', label: 'September' },
+      { value: '10', label: 'October' },
+      { value: '11', label: 'November' },
+      { value: '12', label: 'December' }
+    ];
+      this.allMonth = month;
+      // console.log('Months loaded:', this.allMonth); 
     },
-    error: err => console.error('Failed to load months:', err)
+    error: (err) => console.error('Failed to load months:', err)
   });
 }
 
@@ -110,9 +126,10 @@ filterByType(): void {
   if (!this.selectedType) {
     this.filteredAspires = [...this.aspires];
   } else {
-    this.filteredAspires = this.aspires.filter(t =>
-      t.created_at?.startsWith(this.selectedType)
-    );
+    this.filteredAspires = this.aspires.filter(t =>{
+       const month = t.created_at?.substring(5, 7); // Extract MM from 'YYYY-MM-DD HH:mm:ss'
+      return month === this.selectedType;
+    });
   }
   this.currentPage = 1;
   this.applyPaginationFromFiltered();

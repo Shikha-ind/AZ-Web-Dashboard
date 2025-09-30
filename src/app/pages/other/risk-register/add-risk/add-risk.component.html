@@ -47,10 +47,6 @@
     <mat-error *ngIf="riskForm.get('impact_area')?.hasError('required')">Impact area is required</mat-error>
   </mat-form-field>
 
-  <!-- <div class="actions">
-    <button mat-raised-button color="primary" type="submit" [disabled]="riskForm.invalid">Submit</button>
-    <button mat-button type="button" (click)="onReset()">Reset</button>
-  </div> -->
       <!-- Actions -->
     <div mat-dialog-actions align="end">
       <button mat-button type="button" class="close-btn-col" (click)="onCancel()">Close</button>

@@ -9,7 +9,6 @@ export interface Role {
   emailId: string;
 }
 
-
 @Injectable({
   providedIn: 'root'
 })
@@ -86,10 +85,5 @@ export class AuthService {
   //   }
   // }
 
- 
 
-  // Add team member (protected)
-  // addTeamMember(data: any): Observable<any> {
-  //   return this.http.post(`${this.apiUrl}/members`, data);
-  // }
 }

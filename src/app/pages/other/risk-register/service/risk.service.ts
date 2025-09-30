@@ -1,7 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Testimonial } from '../../testimonials/service/testimonial.model';
 
 export interface Risk {
   created_at?: string;

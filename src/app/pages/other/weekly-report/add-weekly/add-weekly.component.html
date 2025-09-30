@@ -1,0 +1,59 @@
+<div class="res-heading" id="top-form-color">
+  <h2 mat-dialog-title id="form-headinghtwo">Add weekly report</h2>
+</div>
+<form [formGroup]="weeklyForm" (ngSubmit)="onSubmit()" class="form-container" id="addDocument">
+ <div class="form-row">
+    <mat-form-field appearance="fill" class="half-width">
+    <!-- <input matInput formControlName="region" placeholder="Region" required> -->
+      <mat-select formControlName="region" placeholder="Region">
+          <mat-option *ngFor="let region of regions" [value]="region">
+            {{ region }}
+          </mat-option>
+        </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="half-width">
+    <input type="number" matInput formControlName="project_count" placeholder="Project Count" required>
+  </mat-form-field>
+</div>
+<div class="form-row">
+  <mat-form-field appearance="fill" class="half-width">
+    <input type="number" matInput formControlName="quality_issue" placeholder="Quality Issue" required>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="half-width">
+    <input type="number" matInput formControlName="timeline_issue" placeholder="Timeline Issue" required>
+  </mat-form-field>
+</div>
+  <mat-form-field appearance="fill" class="full-width">
+    <textarea matInput formControlName="remark" placeholder="remark"></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <textarea matInput formControlName="issue_description" placeholder="Issue Description"></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <textarea matInput formControlName="remediation_steps" placeholder="Remediation Steps"></textarea>
+  </mat-form-field>
+
+  <!-- <mat-form-field appearance="fill">
+    <mat-label>Report Month</mat-label>
+    <input matInput [matDatepicker]="picker" formControlName="report_month" required>
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker startView="multi-year"></mat-datepicker>
+  </mat-form-field> -->
+
+  <!-- <mat-form-field appearance="fill">
+    <mat-label>Created By (email)</mat-label>
+    <input matInput type="email" formControlName="created_by" required>
+  </mat-form-field> -->
+
+      <div mat-dialog-actions align="end">
+      <button mat-button type="button" class="close-btn-col" (click)="onCancel()">Close</button>
+      <button mat-raised-button color="primary" type="submit" class="add-btn-col" [disabled]="weeklyForm.invalid">
+        Save
+      </button>
+    </div>
+</form>
+

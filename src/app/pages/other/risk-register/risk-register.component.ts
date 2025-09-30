@@ -19,7 +19,7 @@ export class RiskRegisterComponent {
   filteredRisk: any[] = [];
   paginatedDocuments: any[] = [];
   selectedMonth: string = '';
-  allMonth: Risk[] = [];
+  allMonth: any[] = [];
   originalDocuments: any[] = [];
 
   displayedColumns: string[] = [
@@ -38,13 +38,35 @@ export class RiskRegisterComponent {
   constructor(private riskService: RiskService, private dialog: MatDialog) {}
 
   ngOnInit(): void {
-    this.riskService.getMonths().subscribe({
-      next: (months: Risk[]) => (this.allMonth = months),
-      error: err => console.error('Failed to load months:', err)
-    });
-
+   // this.selectedMonth = (new Date().getMonth() + 1).toString().padStart(2, '0');
+    this.loadMonths();
     this.loadRisk();
   }
+
+  loadMonths(): void {
+  this.riskService.getMonths().subscribe({
+    next: (months) => {
+    const month = [
+      { value: '01', label: 'January' },
+      { value: '02', label: 'February' },
+      { value: '03', label: 'March' },
+      { value: '04', label: 'April' },
+      { value: '05', label: 'May' },
+      { value: '06', label: 'June' },
+      { value: '07', label: 'July' },
+      { value: '08', label: 'August' },
+      { value: '09', label: 'September' },
+      { value: '10', label: 'October' },
+      { value: '11', label: 'November' },
+      { value: '12', label: 'December' }
+    ];
+      this.allMonth = month;
+      //console.log('Months loaded:', this.allMonth); 
+    },
+    error: (err) => console.error('Failed to load months:', err)
+  });
+}
+
 
   loadRisk(): void {
     this.riskService.getRiskRegister().subscribe({
@@ -72,8 +94,11 @@ export class RiskRegisterComponent {
     if (!this.selectedMonth) return docs;
 
     return docs.filter(doc => {
-      const docMonth = new Date(doc.created_at).toISOString().slice(0, 7);
-      return docMonth === this.selectedMonth;
+      // const docMonth = new Date(doc.created_at).toISOString().slice(0, 7);
+      // return docMonth === this.selectedMonth;
+
+      const month = doc.created_at?.substring(5, 7); // Extract MM from 'YYYY-MM-DD HH:mm:ss'
+      return month === this.selectedMonth;
     });
   }
 

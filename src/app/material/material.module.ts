@@ -15,11 +15,11 @@ import { MatProgressBarModule } from '@angular/material/progress-bar'
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
 import { MatMenuModule } from '@angular/material/menu';
-import { HttpClientModule } from '@angular/common/http';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatRadioModule } from '@angular/material/radio';
 import {MatSliderModule} from '@angular/material/slider';
+import { MatTabsModule } from '@angular/material/tabs';
 
 @NgModule({
   exports: [
@@ -39,11 +39,11 @@ import {MatSliderModule} from '@angular/material/slider';
     ReactiveFormsModule,
     MatSelectModule,
     MatMenuModule,
-    HttpClientModule,
     MatDatepickerModule,
     MatNativeDateModule,
     MatRadioModule,
-    MatSliderModule
+    MatSliderModule,
+    MatTabsModule
   ]
 })
 export class MaterialModule {}

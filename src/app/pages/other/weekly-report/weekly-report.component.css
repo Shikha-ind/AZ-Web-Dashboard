@@ -1,0 +1,57 @@
+.mainlayout-cont {
+    min-height: 92vh !important;
+}
+.custom-tab-group {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #fff;
+  margin-top: 20px;
+  width: 80%;
+}
+
+.custom-tab-group .mat-tab-header {
+    background-color: #f2f8fe;
+  border-bottom: 1px solid #e30b79;
+}
+
+.custom-tab-group .mat-tab-label {
+  font-weight: 600;
+  color: #5a5a5a;
+}
+
+.custom-tab-group .mat-tab-label.mat-tab-label-active {
+  color: #e30b79; /* Change to your primary color */
+}
+
+.custom-tab-group .mat-ink-bar {
+  background-color: #d81b60; /* Underline color */
+  height: 3px;
+  border-radius: 1px;
+}
+
+.tab-content {
+  padding: 16px;
+  font-size: 14px;
+  color: #333;
+}
+th.mat-mdc-header-cell.mdc-data-table__header-cell.cdk-header-cell.cdk-column-remark.mat-column-remark {
+    width: 40%;
+}
+.selected-region-header {
+    font-size: 16px;
+    margin: 11px 0px 0px;
+    /* color: #3f51b5; */
+    position: absolute;
+    z-index: 1;
+    left: 75%;
+    background-color: #e30b79;
+    padding: 2px 15px;
+    color: white;
+}
+td.mat-mdc-cell.mdc-data-table__cell.cdk-cell.cdk-column-remark.mat-column-remark {
+    padding: 5px 15px;
+}
+td.mat-mdc-cell.mdc-data-table__cell.cdk-cell.cdk-column-region.mat-column-region {
+    cursor: pointer;
+}

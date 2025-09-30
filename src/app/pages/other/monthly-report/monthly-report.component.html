@@ -1,1 +1,82 @@
-<p>monthly-report works!</p>
+<h1>hi</h1>
+
+<table mat-table [dataSource]="tableData" class="mat-elevation-z8 full-width-table">
+
+  <!-- Region Column -->
+  <ng-container matColumnDef="region">
+    <th mat-header-cell *matHeaderCellDef>Region</th>
+    <td mat-cell *matCellDef="let element">{{ element.region }}</td>
+    <td mat-footer-cell *matFooterCellDef>
+      <strong>{{ isTotalRow ? 'Total' : 'Percentage' }}</strong>
+    </td>
+  </ng-container>
+
+  <!-- Project Initiated -->
+  <ng-container matColumnDef="initiated">
+    <th mat-header-cell *matHeaderCellDef>Project Initiated</th>
+    <td mat-cell *matCellDef="let element" class="right-align">{{ element.initiated }}</td>
+    <td mat-footer-cell *matFooterCellDef class="right-align">
+      {{ isTotalRow ? totals.initiated : percentages.initiated + '%' }}
+    </td>
+  </ng-container>
+
+  <!-- Project Closed -->
+  <ng-container matColumnDef="closed">
+    <th mat-header-cell *matHeaderCellDef>Project Closed</th>
+    <td mat-cell *matCellDef="let element" class="right-align">{{ element.closed }}</td>
+    <td mat-footer-cell *matFooterCellDef class="right-align">
+      {{ isTotalRow ? totals.closed : percentages.closed + '%' }}
+    </td>
+  </ng-container>
+
+  <!-- Project Progress -->
+  <ng-container matColumnDef="progress">
+    <th mat-header-cell *matHeaderCellDef>Project Progress</th>
+    <td mat-cell *matCellDef="let element" class="right-align">{{ element.progress }}</td>
+    <td mat-footer-cell *matFooterCellDef class="right-align">
+      {{ isTotalRow ? totals.progress : percentages.progress + '%' }}
+    </td>
+  </ng-container>
+
+  <!-- Urgent Request -->
+  <ng-container matColumnDef="urgent">
+    <th mat-header-cell *matHeaderCellDef>Urgent Request</th>
+    <td mat-cell *matCellDef="let element" class="right-align">{{ element.urgent }}</td>
+    <td mat-footer-cell *matFooterCellDef class="right-align">
+      {{ isTotalRow ? totals.urgent : percentages.urgent + '%' }}
+    </td>
+  </ng-container>
+
+  <!-- Quality Issue -->
+  <ng-container matColumnDef="quality">
+    <th mat-header-cell *matHeaderCellDef>Quality Issue</th>
+    <td mat-cell *matCellDef="let element" class="right-align">{{ element.quality }}</td>
+    <td mat-footer-cell *matFooterCellDef class="right-align">
+      {{ isTotalRow ? totals.quality : percentages.quality + '%' }}
+    </td>
+  </ng-container>
+
+  <!-- Timeline Issue -->
+  <ng-container matColumnDef="timeline">
+    <th mat-header-cell *matHeaderCellDef>Timeline Issue</th>
+    <td mat-cell *matCellDef="let element" class="right-align">{{ element.timeline }}</td>
+    <td mat-footer-cell *matFooterCellDef class="right-align">
+      {{ isTotalRow ? totals.timeline : percentages.timeline + '%' }}
+    </td>
+  </ng-container>
+
+  <!-- Table Rows -->
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+  <!-- Two footer rows: one for total, one for percentage -->
+<ng-container *ngIf="showTotalRow">
+  <tr mat-footer-row *matFooterRowDef="displayedColumns; sticky: false" class="footer-row"></tr>
+</ng-container>
+
+<ng-container *ngIf="!showTotalRow">
+  
+  <tr mat-footer-row *matFooterRowDef="displayedColumns; sticky: false" class="percentage-row"></tr>
+</ng-container>
+
+</table>

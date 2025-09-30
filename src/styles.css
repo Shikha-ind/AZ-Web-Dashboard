@@ -2,8 +2,7 @@
 html, body { height: 100%; }
 body { margin: 0; 
     /* font-family: Montserrat; */
-    font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"
-;
+    font-family: Nunito Sans, sans-serif !important;
 }
 
 .mat-mdc-text-field-wrapper{
@@ -308,4 +307,19 @@ mat-dialog-container#issueDetail {
 }
 #pro-date button.mdc-icon-button.mat-mdc-icon-button.mat-unthemed.mat-mdc-button-base {
     margin-top: -13px;
+}
+mat-tab-header.mat-mdc-tab-header {
+    background-color: #f2f8fe !important;
+}
+.mat-mdc-tab-group.mat-mdc-tab-group-stretch-tabs>.mat-mdc-tab-header .mat-mdc-tab {
+    flex-grow: 0;
+}
+.mat-mdc-tab-list {
+    flex-grow: 0 !important;
+}
+.mat-mdc-tab.mdc-tab--active:focus .mdc-tab-indicator__content--underline, .mat-mdc-tab .mdc-tab-indicator__content--underline {
+    border-color: #e30b79 !important;
+}
+.mdc-tab-indicator .mdc-tab-indicator__content {
+    transition-duration: unset !important;
 }

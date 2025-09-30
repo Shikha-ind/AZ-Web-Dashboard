@@ -1,0 +1,43 @@
+.full-width-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th.mat-header-cell {
+  font-weight: bold;
+  color: #0d47a1;
+  text-align: left;
+  white-space: nowrap;
+}
+
+td.mat-cell,
+td.mat-footer-cell {
+  text-align: left;
+  padding: 8px;
+  font-size: 14px;
+}
+
+.right-align {
+  text-align: right;
+}
+
+.footer-row {
+  background-color: #1c1c1c;
+  color: white;
+  font-weight: bold;
+}
+
+/* .percentage-row {
+  background-color: #f2f2f2;
+  font-weight: normal;
+  color: #333;
+} */
+/* .footer-row td {
+  font-weight: bold;
+  background-color: #f0f0f0;
+} */
+
+/* .percentage-row td {
+  font-style: italic;
+  background-color: #e0f7fa;
+} */

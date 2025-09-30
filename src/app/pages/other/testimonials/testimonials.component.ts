@@ -37,7 +37,7 @@ export class TestimonialsComponent implements OnInit {
   itemsPerPage = 2;
   pages: number[] = [];
 
-  allMonth: Testimonial[] = [];
+ allMonth: any[] = [];
 
   constructor(
     private testimonialService: TestimonialsServiceService,
@@ -46,6 +46,7 @@ export class TestimonialsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.selectedType = (new Date().getMonth() + 1).toString().padStart(2, '0');
     this.loadTestimonials();
     this.loadRegions();
      this.loadMonths();
@@ -57,6 +58,7 @@ export class TestimonialsComponent implements OnInit {
       this.testimonials = testimonials;
       this.filteredTestimonials = [...testimonials];
       this.applyPaginationFromFiltered();
+       this.filterByType(); 
     });
   }
 
@@ -85,14 +87,16 @@ export class TestimonialsComponent implements OnInit {
   }
 
   filterByType(): void {
+    this.currentPages = 1;
   if (!this.selectedType) {
       this.filteredTestimonials = [...this.testimonials];
     } else {
-      this.filteredTestimonials = this.testimonials.filter(t =>
-        t.created_at?.startsWith(this.selectedType) // type = "2024-07"
-      );
+      this.filteredTestimonials = this.testimonials.filter(t =>{
+      const month = t.created_at?.substring(5, 7); 
+      return month === this.selectedType;
+      });
+    
     }
-    this.currentPages = 1;
     this.applyPaginationFromFiltered();
 }
 
@@ -109,10 +113,25 @@ export class TestimonialsComponent implements OnInit {
 
   loadMonths(): void {
   this.testimonialService.getMonths().subscribe({
-    next: (months: Testimonial[]) => {
-      this.allMonth = months;
+     next: (months) => {
+    const month = [
+      { value: '01', label: 'January' },
+      { value: '02', label: 'February' },
+      { value: '03', label: 'March' },
+      { value: '04', label: 'April' },
+      { value: '05', label: 'May' },
+      { value: '06', label: 'June' },
+      { value: '07', label: 'July' },
+      { value: '08', label: 'August' },
+      { value: '09', label: 'September' },
+      { value: '10', label: 'October' },
+      { value: '11', label: 'November' },
+      { value: '12', label: 'December' }
+    ];
+      this.allMonth = month;
+      // console.log('Months loaded:', this.allMonth); 
     },
-    error: err => console.error('Failed to load months:', err)
+    error: (err) => console.error('Failed to load months:', err)
   });
 }
 

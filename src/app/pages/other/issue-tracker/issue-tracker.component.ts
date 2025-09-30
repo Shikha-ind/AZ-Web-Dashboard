@@ -22,7 +22,6 @@ export class IssueTrackerComponent {
 
   allMonth: { value: string, label: string }[] = [];
   selectedMonth: string = '';
-  selectedType: string = '';
 
   allIssues: any[] = [];
   filteredIssues: any[] = [];
@@ -38,18 +37,32 @@ export class IssueTrackerComponent {
   constructor(private issueTrackerService: IssueTrackerService, private dialog: MatDialog) {}
 
   ngOnInit(): void {
+    //this.selectedMonth = (new Date().getMonth() + 1).toString().padStart(2, '0');
     this.loadMonths();
     this.loadDocuments();
   }
 
   loadMonths(): void {
     this.issueTrackerService.getMonths().subscribe({
-      next: (months) => {
-        this.allMonth = months;
-      },
-      error: (err) => {
-        console.error('Failed to load months:', err);
-      }
+     next: (months) => {
+    const month = [
+      { value: '01', label: 'January' },
+      { value: '02', label: 'February' },
+      { value: '03', label: 'March' },
+      { value: '04', label: 'April' },
+      { value: '05', label: 'May' },
+      { value: '06', label: 'June' },
+      { value: '07', label: 'July' },
+      { value: '08', label: 'August' },
+      { value: '09', label: 'September' },
+      { value: '10', label: 'October' },
+      { value: '11', label: 'November' },
+      { value: '12', label: 'December' }
+    ];
+      this.allMonth = month;
+      //console.log('Months loaded:', this.allMonth); 
+    },
+    error: (err) => console.error('Failed to load months:', err)
     });
   }
 
@@ -140,12 +153,13 @@ openIssueDetailsDialog(it_id: number): void {
 
   filterByMonth(): void {
     this.currentPage = 1;
-    if (this.selectedMonth) {
-      this.allIssues = this.originalDocuments.filter(doc =>
-        doc.reported_date?.startsWith(this.selectedMonth)
-      );
-    } else {
+    if (!this.selectedMonth) {
       this.allIssues = [...this.originalDocuments];
+    } else {
+       this.allIssues = this.originalDocuments.filter(doc =>{
+          const month = doc.created_at?.substring(5, 7); // Extract MM from 'YYYY-MM-DD HH:mm:ss'
+          return month === this.selectedMonth;
+      });
     }
     this.applyPagination();
   }

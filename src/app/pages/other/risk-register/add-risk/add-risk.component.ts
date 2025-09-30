@@ -19,11 +19,6 @@ export class AddRiskComponent implements OnInit {
   priorities = ['Low', 'Medium', 'High', 'Critical'];
   statuses = ['Open', 'In Progress', 'Resolved', 'Closed', 'Unresolved'];
 
-  // Properly injected MatDialogRef
-  // private dialogRef = inject(MatDialogRef<AddRiskComponent>);
-  // private fb = inject(FormBuilder);
-  // private riskService = inject(RiskService) public data: any;
-
    constructor(
       private riskService: RiskService,
       private fb: FormBuilder,
